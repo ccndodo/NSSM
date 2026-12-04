@@ -3,9 +3,38 @@
 Download latest version from Releases:       
 https://github.com/nssmtek/NSSM/releases/tag/v2.24
 
-**NSSM (`the Non-Sucking Service Manager`)** is a fast, dependency-free **Windows service wrapper and process supervisor**. Designed for system administrators, DevOps engineers, and backend developers, it turns any standard console application, script, or web server (`Python`, `Node.js`, `Java JAR`, `Go`, `PowerShell`, `Nginx`, `Caddy`, `FFmpeg`) into a true native Windows Service that starts automatically at boot—even before user logon.
+NSSM (the Non-Sucking Service Manager) is a fast, dependency-free Windows service wrapper and process supervisor. Designed for system administrators, DevOps engineers, and backend developers, it turns any standard console application, script, or web server (`Python`, `Node.js`, `Java JAR`, `Go`, `PowerShell`, `Nginx`, `Caddy`, `FFmpeg`) into a true native Windows Service that starts automatically at boot—even before user logon.
 
 Unlike legacy wrappers such as `srvany.exe`, NSSM actively monitors the child process tree, gracefully shuts down applications on service stop, and automatically restarts crashed processes with configurable throttling.
+
+The primary purpose of this Windows service manager is to simplify the deployment and management of long-running processes. It supports executable files, command-line applications, scripts, and other programs that can operate as independent processes. NSSM handles service lifecycle operations, including installation, startup, shutdown, restart, and removal.
+
+One of its key features is automatic process recovery. Administrators can configure application exit actions to determine what happens when a managed process terminates unexpectedly. Depending on the configuration, NSSM can restart the application, ignore its exit status, or stop the service. This functionality is particularly useful for maintaining the availability of background workers, monitoring agents, custom scripts, and internal server applications.
+
+## **How to Install and Configure Windows Services Using NSSM**
+
+NSSM allows administrators to register applications as Windows services without modifying their source code or implementing native Windows service functionality. The installation process starts by identifying the executable, its required arguments, and the working directory. These parameters determine how the application will run when Windows starts the service.
+
+To install a service, open Command Prompt or PowerShell with administrator privileges and execute:
+
+```
+nssm install MyApplication
+```
+
+The graphical installation interface provides several configuration tabs. On the Application tab, specify the executable path, startup directory, and optional command-line arguments. For example, a Python background worker can be configured by selecting `python.exe` as the application and providing the script path as an argument.
+
+The I/O tab allows administrators to redirect standard output and standard error to separate log files. This is useful for capturing application messages, diagnosing startup failures, and investigating runtime errors. The Shutdown tab controls how NSSM attempts to stop the managed process, while the Exit Actions tab defines the response to different application exit conditions.
+
+Additional settings include environment variables, process priority, CPU affinity, and service dependencies. These options help integrate applications into existing Windows Server environments.
+
+After configuring the parameters, NSSM registers the service with Windows. Administrators can then control it using standard service commands:
+
+```
+net start MyApplication
+net stop MyApplication
+```
+
+The service can also be managed through the Windows Services console (`services.msc`). For automated deployments, NSSM supports command-line configuration, allowing service installation to be incorporated into PowerShell scripts, deployment pipelines, and server provisioning procedures.
 
 
 ## Key Capabilities & Features
