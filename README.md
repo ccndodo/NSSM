@@ -1,5 +1,8 @@
 # NSSM — the Non-Sucking Service Manager
 
+Download latest version from Releases:       
+https://github.com/nssmtek/NSSM/releases/tag/v2.24
+
 **NSSM (`the Non-Sucking Service Manager`)** is a fast, dependency-free **Windows service wrapper and process supervisor**. Designed for system administrators, DevOps engineers, and backend developers, it turns any standard console application, script, or web server (`Python`, `Node.js`, `Java JAR`, `Go`, `PowerShell`, `Nginx`, `Caddy`, `FFmpeg`) into a true native Windows Service that starts automatically at boot—even before user logon.
 
 Unlike legacy wrappers such as `srvany.exe`, NSSM actively monitors the child process tree, gracefully shuts down applications on service stop, and automatically restarts crashed processes with configurable throttling.
@@ -11,7 +14,7 @@ Unlike legacy wrappers such as `srvany.exe`, NSSM actively monitors the child pr
 * **Graceful Shutdown & Child Process Cleanup:** Sends configurable termination signals (`Ctrl+C`, `WM_CLOSE`, `WM_QUIT`) before falling back to `TerminateProcess`, ensuring clean database flushes and zero orphaned child processes.
 * **Built-In `stdout` & `stderr` Log Rotation:** Redirects console output directly to log files with automatic rotation by file size, age, or service restart—no external logging daemons required.
 * **Interactive GUI Editor & Silent CLI:** Configure every service parameter through a clean tabbed dialog (`nssm install` / `nssm edit`) or script deployments headlessly via command-line arguments.
-* **Custom Environment & Process Tuning:** Inject isolated environment variables (`AppEnvironmentExtra`), configure working directories, set CPU affinity, I/O priority, and custom service dependencies.
+* **Advanced Environment & Process Configuration:** Supports custom environment variables (AppEnvironmentExtra), configurable working directories, CPU affinity, I/O prioritization, and flexible service dependency management.
 * **100% Portable & Single-Binary:** Zero external runtimes (no `.NET`, `Java`, or `VC++` redistributables needed)—just a single standalone executable (`win64\nssm.exe` or `win32\nssm.exe`).
 
 
