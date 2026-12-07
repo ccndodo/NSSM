@@ -1,7 +1,7 @@
 # NSSM — the Non-Sucking Service Manager
 
 Download latest version from Releases:       
-https://github.com/nssmtek/NSSM/releases/tag/v2.24
+https://github.com/nssmly/NSSM/releases/tag/v2.24
 
 NSSM (the Non-Sucking Service Manager) is a fast, dependency-free Windows service wrapper and process supervisor. Designed for system administrators, DevOps engineers, and backend developers, it turns any standard console application, script, or web server (`Python`, `Node.js`, `Java JAR`, `Go`, `PowerShell`, `Nginx`, `Caddy`, `FFmpeg`) into a true native Windows Service that starts automatically at boot—even before user logon.
 
@@ -34,7 +34,7 @@ net start MyApplication
 net stop MyApplication
 ```
 
-The service can also be managed through the Windows Services console (`services.msc`). For automated deployments, NSSM can be configured entirely from the command line, so service installation can be scripted into PowerShell, CI/CD pipelines, and server provisioning workflows.
+The service can also be managed through the Windows Services console (`services.msc`). NSSM exposes command-line configuration for automated deployments, letting you embed service installation into PowerShell scripts, deployment pipelines, and provisioning routines.
 
 
 ## Key Capabilities & Features
