@@ -34,7 +34,7 @@ net start MyApplication
 net stop MyApplication
 ```
 
-The service can also be managed through the Windows Services console (`services.msc`). For automated deployments, NSSM supports command-line configuration, allowing service installation to be incorporated into PowerShell scripts, deployment pipelines, and server provisioning procedures.
+The service can also be managed through the Windows Services console (`services.msc`). For automated deployments, NSSM can be configured entirely from the command line, so service installation can be scripted into PowerShell, CI/CD pipelines, and server provisioning workflows.
 
 
 ## Key Capabilities & Features
